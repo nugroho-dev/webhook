@@ -15,6 +15,7 @@ const aiModel = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 const db = mysql.createPool({
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
+    port: process.env.DB_PORT,
     password: process.env.DB_PASS,
     database: process.env.DB_NAME,
     waitForConnections: true,
@@ -189,7 +190,9 @@ app.post('/webhook', verifyMetaSignature, async (req, res) => {
             1. Jika Data dari database berisi "[SISTEM ERROR: JARINGAN INTERNET SEDANG LAMBAT/TERGANGGU]", mohon maaf kepada pemohon dan jelaskan bahwa pengecekan tertunda karena adanya isu jaringan internet yang lambat, mohon coba lagi nanti.
             2. Jika data ditemukan, beritahu status perizinannya dengan bahasa yang mudah dipahami, humanis, dan informatif.
             3. Jika data tidak ditemukan, sampaikan dengan sopan.
-            4. Gunakan bahasa Indonesia yang santai tapi tetap profesional (tidak kaku seperti robot).`;
+            4. Jika status SK Diterbitkan, Survey IKM, Izin Selesai, Penyerahan Izin  beritahu dengan sopan bahwa izin telah selesai dan dokumen izin dapat didownload di dalam aplikasi atau dilink
+            5. Jika ada tanggal rubah ke format bahasa indonesia, contoh 2026-06-15 menjadi 15 Juni 2026
+            6. Gunakan bahasa Indonesia yang santai tapi tetap profesional (tidak kaku seperti robot).`;
 
             const resultBalasan = await aiModel.generateContent(promptBalasan);
             const teksBalasan = resultBalasan.response.text();
