@@ -15,12 +15,15 @@ const aiModel = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 const db = mysql.createPool({
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
-    port: process.env.DB_PORT,
+    port: Number(process.env.DB_PORT),
     password: process.env.DB_PASS,
     database: process.env.DB_NAME,
     waitForConnections: true,
     connectionLimit: 10,
-    connectTimeout: 10000 // Batas waktu 10 detik, mencegah bot hang jika jaringan internet lambat
+    connectTimeout: 10000, // Batas waktu 10 detik, mencegah bot hang jika jaringan internet lambat
+    ssl: {
+        rejectUnauthorized: false 
+    }
 });
 
 // --- SISTEM KEAMANAN (RATE LIMITER & VALIDASI SIGNATURE) ---
